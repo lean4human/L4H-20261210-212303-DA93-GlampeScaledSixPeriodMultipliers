@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-212303-DA93-GlampeScaledSixPeriodMultipliers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $t$ with $|t|\\ge 2$, define the integer sequence $(G_{t,n})_{n\\ge 0}$ by\n\n$$G_{t,0}=1,\\qquad G_{t,1}=0,\\qquad G_{t,n+2}=tG_{t,n+1}-t^2G_{t,n}\\quad(n\\ge 0).$$\n\nLet $K$ be a field of characteristic zero, write $\\overline{x}$ for the image of $x\\in\\mathbb{Z}$ in $K$, and let $k$ be a positive integer. Prove that $k\\equiv 1\\pmod{6}$ if and only if there exist coefficients $c_0,\\ldots,c_k\\in K$ and bits $\\varepsilon_0,\\ldots,\\varepsilon_k\\in\\{0,1\\}$, all independent of $n$, such that the following identity holds for every $n\\ge 0$.\n\n$$\\overline{G_{t,kn}}=\\sum_{i=0}^{k} c_i(-1)^{n\\varepsilon_i}\\left(\\overline{G_{t,n}}\\right)^i.$$",
+          "title": "Multipliers for polynomial identities of a scaled six-period recurrence",
+          "value": "Dividing the sequence value at index n by t to the power n gives a sequence of period six. The classification determines how its residue pattern constrains polynomial identities with parity-dependent signs. Taking K to be the field of rational numbers gives the case of rational coefficients."
+        },
+        "zh": {
+          "statement": "对每个满足 $|t|\\ge 2$ 的整数 $t$，按下式定义整数数列 $(G_{t,n})_{n\\ge 0}$。\n\n$$G_{t,0}=1,\\qquad G_{t,1}=0,\\qquad G_{t,n+2}=tG_{t,n+1}-t^2G_{t,n}\\quad(n\\ge 0).$$\n\n设 $K$ 是特征为零的域，用 $\\overline{x}$ 表示整数 $x$ 在 $K$ 中的像，并取正整数 $k$。证明 $k\\equiv 1\\pmod{6}$ 当且仅当存在系数 $c_0,\\ldots,c_k\\in K$ 和符号位 $\\varepsilon_0,\\ldots,\\varepsilon_k\\in\\{0,1\\}$，它们均与 $n$ 无关，使下式对每个 $n\\ge 0$ 成立。\n\n$$\\overline{G_{t,kn}}=\\sum_{i=0}^{k} c_i(-1)^{n\\varepsilon_i}\\left(\\overline{G_{t,n}}\\right)^i.$$",
+          "title": "缩放六周期递推的多项式恒等式乘数",
+          "value": "将第 n 项除以 t 的 n 次幂，得到周期为六的数列。这个分类刻画周期中的取值如何约束允许符号随指标奇偶性变化的多项式恒等式。取 K 为有理数域即得有理系数的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joey Glampe",
+          "Aryaman Joshi",
+          "Swagat Malla",
+          "Matthew Richey",
+          "Matthew Wright"
+        ],
+        "locator": "§1, p. 2 (PDF p. 2), equations (9)–(10) and the questions “Given a gibonacci sequence, for which values of k do such identities exist? How are the coefficients obtained?”",
+        "path": "README.md",
+        "prior_credit": "Glampe, Joshi, Malla, Richey, and Wright posed the general multiplier and coefficient questions after (10). TrureTuring’s fixed theorem multipliers_iff proves the classification for the recurrence with initial values 1 and 0 and recurrence coefficients t and minus t squared, for integer t of absolute value at least 2. For positive k congruent to 1 modulo 6, the proof takes the coefficient of degree k to be 1, all other coefficients to be zero, and all sign bits to be zero.",
+        "revision": "a1d167f2483e092d4b16afccd02ed8d50bfacd98",
+        "sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0"
+      },
+      "state": "preparing",
+      "target_digest": "90ebfe0c35dd8786f2d0826ad8cd7c6e7612c05f4cf48575cc07bb25d3a8043b"
+    }
+  }
 }
