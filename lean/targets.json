@@ -24,6 +24,30 @@
           "value": "将第 n 项除以 t 的 n 次幂，得到周期为六的数列。这个分类刻画周期中的取值如何约束允许符号随指标奇偶性变化的多项式恒等式。取 K 为有理数域即得有理系数的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Both scales of absolute value two, the multiplier one, index zero, degree zero and all zero-valued recurrence terms are covered. The scale guard excludes zero and the unit scales, and the positivity guard excludes multiplier zero from both implications.",
+        "correspondence": {
+          "conclusion": "The existence of a single vector of coefficients and sign bits that works at every index is equivalent to remainder one modulo six. The README writes the residue first and the frozen Lean writes the existence first, so the forward and backward roles exchange.",
+          "correspondence": "The English content occurs verbatim in the frozen README. The submitted and returned bilingual content express the same quantified identity. The frozen Lean bytes include a pair of parentheses around the full equivalence and match the fixed declaration after unfolding the recurrence.",
+          "definitions": "The order-two integer recurrence has initial values (1, 0) and ascending coefficients (−t², t). The image of an integer in the characteristic-zero field is its canonical cast. Fin (k + 1) gives one coefficient and one Boolean sign choice for each degree.",
+          "hypotheses": "Each integer scale satisfies absolute value at least two. An arbitrary characteristic-zero field is fixed before the coefficients are sought. The positive natural multiplier guards the entire biconditional, and the natural index includes zero.",
+          "reviewer": "site-review-QmMm54egj5wlNMhzGyvGkJI7btpq3ew9xnxTQIFj7k8",
+          "scope": "The formula formalizes the original per-sequence multiplier question on the named scaled family selected in the archive. The characteristic-zero coefficient domain is explicit in that specialization. The residue classification and explicit coefficient witness come from the pinned TrureTuring result.",
+          "source_statement": "Section 1 on paper page 2 defines the general recurrence in (9), specifies the parity allowance in (10), and expressly asks which positive multipliers work for a given sequence. The known archive takes the family with a = 1, b = 0, r = t and s = −t²."
+        },
+        "dependencies": "The target uses Mathlib LinearRecurrence and canonical integer casts. The proposed solution separately imports the full-SHA-pinned TrureTuring module and applies its existing theorem. Server admission and the topic proof CI check the Lean artifacts.",
+        "domains": "The scale and recurrence values are integers. The canonical integer cast places both recurrence values in K. The index starts at zero and the multiplier ranges over positive naturals.",
+        "evidence": {
+          "audit_sha256": "c69a19388befbd826e5c5043b74e86b666956c6364a848a1be3d5071fdd30af6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8920185915f3d8810eed6f8a69d08ed62d5d9afbf52693859e7213dcc427244"
+        },
+        "nonvacuity": "The rational field and the scale two meet the type and scale conditions. The positive multiplier one satisfies the residue criterion, and the fixed theorem supplies an explicit witness for every admissible residue-one multiplier.",
+        "preparer": "site-publication-a1d167f2483e092d4b16afccd02ed8d50bfacd98",
+        "reviewer": "site-review-QmMm54egj5wlNMhzGyvGkJI7btpq3ew9xnxTQIFj7k8",
+        "source_sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0",
+        "target_digest": "90ebfe0c35dd8786f2d0826ad8cd7c6e7612c05f4cf48575cc07bb25d3a8043b"
+      },
       "source": {
         "authors": [
           "Joey Glampe",
@@ -38,7 +62,7 @@
         "revision": "a1d167f2483e092d4b16afccd02ed8d50bfacd98",
         "sha256": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90ebfe0c35dd8786f2d0826ad8cd7c6e7612c05f4cf48575cc07bb25d3a8043b"
     }
   }
