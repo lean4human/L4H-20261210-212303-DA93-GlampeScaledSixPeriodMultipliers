@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one are initialized directly. The first step produces the term at index two, and the same definition includes negative admissible scales.",
+      "clause": "integer-recurrence",
+      "conclusion": "The recurrence fragment specifies precisely the two initial values and the step used by the displayed integer sequence on both sides of the identity.",
+      "definitions": "Order two and ascending coefficients −t² and t make mkSol use the values at n and n+1 in the stated order. The initial vector contains the integers one and zero.",
+      "dependencies": "Mathlib LinearRecurrence.mkSol constructs the solution with those initial values. The upstream recurrence uses the same order, coefficients and initial values.",
+      "hypotheses": "The recurrence is defined for integer t. Its use in the proposition is subject to the separate lower bound two on the absolute value.",
+      "nonvacuity": "Each integer t supplies a concrete coefficient vector and initial vector for the order-two Mathlib recurrence, including the admissible scale t equal to two.",
+      "quantifiers": "The definition assigns a natural-indexed integer sequence to each integer t. The initial values are specified at indices zero and one, and the step applies to every natural n.",
+      "scope_and_credit": "This family specializes equation (9) through a = 1, b = 0, r = t and s = −t², as selected in the TrureTuring problem archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scale restriction includes both endpoints ±2. The multiplier domain includes one and excludes zero. The index domain includes zero.",
+      "clause": "quantified-domains",
+      "conclusion": "The positivity premise guards the parenthesized equivalence that follows the domain fragment, so it is in force in both directions of the classification.",
+      "definitions": "Int.natAbs is the natural absolute value of the integer scale. Field and CharZero give the field operations and the characteristic-zero condition used for the integer casts.",
+      "dependencies": "The domain uses the standard Mathlib field and characteristic classes, integer natAbs, and natural-number order. The upstream lemma has the same ordered premises.",
+      "hypotheses": "The condition 2 ≤ t.natAbs is equivalent to the absolute-value bound and 0 < k is equivalent to the stated lower bound one for natural k.",
+      "nonvacuity": "For example K can be the rationals, t can be two, and k can be one. Each of these choices satisfies the explicit domains and restrictions.",
+      "quantifiers": "The proposition ranges over each field K of characteristic zero, then the integer scale and each positive natural multiplier. The index is quantified inside the later existence clause.",
+      "scope_and_credit": "These are the archived restrictions for the chosen family. The characteristic-zero field is the coefficient domain of the formalization and includes the rational coefficients exhibited in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes degree zero and the identity includes index zero, where every sign factor is one. Odd indices may have a sign factor of minus one and both cast values can be zero.",
+      "clause": "fixed-coefficients-and-iff",
+      "conclusion": "An identity with the stated witnesses implies remainder one on division by six, and that remainder implies an identity with witnesses. The side order in the displayed prose exchanges the two implications.",
+      "definitions": "Fin (k + 1) indexes degrees zero through k. False gives the factor one and true gives the factor (−1) to the power n. The two sequence values use the same canonical integer cast.",
+      "dependencies": "The Lean equality uses integer casts, a finite sum, and natural exponents in K. The pinned multipliers_iff has the same existential identity, remainder test, and positive-multiplier premise.",
+      "hypotheses": "The entire displayed equivalence is within the scale and positivity hypotheses. The equality in K uses the already defined integer recurrence at n and at k times n.",
+      "nonvacuity": "The fixed theorem supplies coefficient one at degree k, zero in the other degrees, and an all-false mask for every admissible k in residue one. In particular the allowed set contains k equal to one.",
+      "quantifiers": "For fixed K, t and positive k, one coefficient vector and one Boolean mask are chosen before universally quantifying n. A single choice must serve each index.",
+      "scope_and_credit": "Equation (10) and the per-sequence question supply the form of the classification. The selected family is recorded in the archive, and TrureTuring supplies the exact residue criterion and coefficient witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8920185915f3d8810eed6f8a69d08ed62d5d9afbf52693859e7213dcc427244",
+  "repository": "lean4human/L4H-20261210-212303-DA93-GlampeScaledSixPeriodMultipliers",
+  "reviewer_operation": "site-review-QmMm54egj5wlNMhzGyvGkJI7btpq3ew9xnxTQIFj7k8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the complete proposition in the frozen manuscript for the archived family. They pin the integer recurrence and both initial values, the field and scale domains, the positive-multiplier premise outside the entire equivalence, the fixed coefficient and mask quantifiers, the universal index including zero, both casts, and both directions of the residue classification. The paper separately asks for admissible multipliers given a sequence and for their coefficients. The archived specialization of the multiplier question has the same scope as the frozen theorem, and the fixed proof gives a coefficient witness within that scope.",
+  "source_digest": "8289c3e3ac972b40b4214e01974a727858d653e0ad91f09c0ca678fb7265d3d0",
+  "target_id": "proposition"
+}
